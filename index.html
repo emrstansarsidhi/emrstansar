@@ -3,12 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EMRS Tansar – Premier CBSE residential school in Sidhi">
     <title>EMRS Tansar – Premier CBSE School</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://firestore.googleapis.com">
+    <link rel="preconnect" href="https://emrstansarschool-default-rtdb.firebaseio.com">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+
     <style>
+        /* ========= RESET & BASE ========= */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 130px; }
         body {
             font-family: 'Inter', sans-serif;
             background: #f0f4f8;
@@ -19,156 +29,174 @@
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
-        /* Disable all drag and selection */
-        img, .staff-card, .section, .hero, .top-header, .modal-card, .sub-section {
-            -webkit-user-drag: none;
-            -khtml-user-drag: none;
-            -moz-user-drag: none;
-            -o-user-drag: none;
-            user-drag: none;
+        img, .staff-card, .section, .hero, .top-header, .modal-card, .sub-section, .folder-card {
+            -webkit-user-drag: none; -khtml-user-drag: none; -moz-user-drag: none;
+            -o-user-drag: none; user-drag: none;
         }
         ::selection { background: #fbbf24; color: #0b2b5c; }
 
-        /* ===== TOP HEADER ===== */
+        /* ========= SCROLLBAR ========= */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid #f1f5f9; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* GPU-accelerated elements */
+        .folder-card, .staff-card, .event-img-wrap, #lightbox img, .section, .top-header, .main-nav {
+            will-change: transform, opacity;
+        }
+
+        /* ========= HEADER (with auto-hide) ========= */
         .top-header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
             background: linear-gradient(145deg, #0b2b5c, #1a4a8a);
             padding: 12px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 10px;
             box-shadow: 0 4px 24px rgba(11,43,92,0.3);
             border-bottom: 3px solid #fbbf24;
-            transition: all 0.3s ease;
             height: 78px;
+            transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                        height 0.3s ease,
+                        padding 0.3s ease,
+                        opacity 0.3s ease;
         }
-        .top-header.shrink {
-            padding: 6px 30px;
-            height: 58px;
-            box-shadow: 0 2px 16px rgba(11,43,92,0.4);
-        }
+        .top-header.shrink { padding: 6px 30px; height: 58px; }
         .top-header.shrink .brand img { width: 38px; height: 38px; }
         .top-header.shrink .brand h1 { font-size: clamp(0.8rem, 1.8vw, 1.2rem); }
-        .top-header.shrink .brand small { font-size: 0.55rem; }
-        .top-header .brand { display: flex; align-items: center; gap: 14px; transition: all 0.3s ease; }
+        .top-header.shrink .brand small { display: none; }
+
+        .top-header .brand { display: flex; align-items: center; gap: 14px; }
         .top-header .brand img {
             width: 54px; height: 54px; border-radius: 50%; object-fit: cover;
-            border: 2px solid #fbbf24; box-shadow: 0 0 20px rgba(251,191,36,0.3);
-            transition: all 0.3s ease; pointer-events: none;
+            border: 2px solid #fbbf24;
+            box-shadow: 0 0 20px rgba(251,191,36,0.3);
+            transition: width 0.3s ease, height 0.3s ease;
+            pointer-events: none;
         }
         .top-header .brand h1 {
-            font-size: clamp(1rem, 2.5vw, 1.7rem);
-            font-weight: 900; color: #fbbf24; letter-spacing: 0.5px;
-            transition: all 0.3s ease;
+            font-size: clamp(1rem, 2.5vw, 1.7rem); font-weight: 900;
+            color: #fbbf24; letter-spacing: 0.5px; line-height: 1.15;
         }
         .top-header .brand h1 span { color: #fff; font-weight: 400; }
         .top-header .brand small {
-            display: block; font-size: 0.65rem; color: #94b8e8;
-            transition: all 0.3s ease;
+            display: block; font-size: 0.65rem; color: #94b8e8; line-height: 1.2; margin-top: 2px;
         }
         .top-header .actions { display: flex; align-items: center; gap: 14px; }
         .top-header .actions .nav-toggle {
-            background: none; border: none; color: #fbbf24; font-size: 1.6rem;
-            cursor: pointer; padding: 4px 8px; transition: 0.2s; display: none;
+            background: none; border: none; color: #fbbf24;
+            font-size: 1.6rem; cursor: pointer; padding: 6px 10px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: none; border-radius: 8px;
         }
-        .top-header .actions .nav-toggle:hover { transform: rotate(90deg); }
+        .top-header .actions .nav-toggle:hover {
+            transform: rotate(90deg);
+            background: rgba(251,191,36,0.15);
+        }
 
-        /* ===== MOBILE OVERLAY MENU ===== */
-        .mobile-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(11, 43, 92, 0.97);
-            backdrop-filter: blur(10px);
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 30px;
-            overflow-y: auto;
-            animation: fadeInOverlay 0.3s ease;
+        /* ===== HEADER HIDDEN STATE ===== */
+        body.header-hidden .top-header {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
         }
-        .mobile-overlay.open { display: flex !important; }
+        body.header-hidden .main-nav {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-20px);
+        }
+
+        /* ========= MOBILE OVERLAY MENU ========= */
+        .mobile-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(11,43,92,0.97);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 9999;
+            justify-content: center; align-items: center;
+            padding: 40px 30px; overflow-y: auto;
+        }
+        .mobile-overlay.open {
+            display: flex;
+            animation: fadeInOverlay 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
         @keyframes fadeInOverlay {
-            0% { opacity: 0; transform: scale(0.95); }
+            0% { opacity: 0; transform: scale(0.96); }
             100% { opacity: 1; transform: scale(1); }
         }
         .mobile-overlay .close-menu {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 2.5rem;
-            color: #fbbf24;
-            background: none;
-            border: none;
-            cursor: pointer;
-            transition: 0.3s;
-            z-index: 10000;
+            position: absolute; top: 20px; right: 30px;
+            font-size: 2.5rem; color: #fbbf24;
+            background: none; border: none; cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 10000; width: 48px; height: 48px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
         }
-        .mobile-overlay .close-menu:hover { transform: rotate(90deg); }
+        .mobile-overlay .close-menu:hover {
+            transform: rotate(90deg);
+            background: rgba(251,191,36,0.15);
+        }
         .mobile-overlay ul {
-            list-style: none;
-            text-align: center;
-            width: 100%;
-            max-width: 400px;
-            padding: 0;
+            list-style: none; text-align: center;
+            width: 100%; max-width: 420px; padding: 0;
         }
-        .mobile-overlay ul li { margin: 6px 0; }
+        .mobile-overlay ul li { margin: 5px 0; }
         .mobile-overlay ul li a {
-            display: block;
-            padding: 14px 20px;
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            border-radius: 12px;
-            transition: 0.2s;
-            letter-spacing: 0.5px;
-            cursor: pointer;
+            display: block; padding: 14px 22px;
+            color: #fff; text-decoration: none;
+            font-weight: 600; font-size: 1.08rem;
+            border-radius: 14px;
+            transition: background 0.2s, color 0.2s, transform 0.2s;
+            cursor: pointer; letter-spacing: 0.3px;
         }
         .mobile-overlay ul li a:hover {
-            background: rgba(251, 191, 36, 0.15);
+            background: rgba(251,191,36,0.18);
             color: #fbbf24;
+            transform: translateX(4px);
         }
-        .mobile-overlay ul li a i { margin-right: 12px; color: #fbbf24; }
+        .mobile-overlay ul li a i {
+            margin-right: 14px; color: #fbbf24;
+            width: 22px; text-align: center;
+        }
 
-        /* ===== NAVIGATION (Desktop) ===== */
+        /* ========= MAIN NAV (Desktop) ========= */
         .main-nav {
             background: #fff; padding: 0 30px;
-            box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
             border-bottom: 1px solid #e9effa;
-            position: sticky;
-            top: 78px;
-            z-index: 99;
-            transition: top 0.3s ease;
+            position: sticky; top: 78px; z-index: 99;
+            transition: top 0.3s ease,
+                        opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .top-header.shrink + .main-nav { top: 58px; }
-        .main-nav ul { display: flex; justify-content: center; flex-wrap: wrap; list-style: none; gap: 2px; }
-        .main-nav ul li { position: relative; }
-        .main-nav ul li a {
-            display: block; padding: 14px 20px; color: #475569; text-decoration: none;
-            font-weight: 600; font-size: 0.88rem; transition: 0.2s; border-radius: 8px;
-            cursor: pointer;
+        .main-nav ul {
+            display: flex; justify-content: center; flex-wrap: wrap;
+            list-style: none; gap: 2px;
         }
-        .main-nav ul li a i { margin-right: 8px; color: #94a3b8; transition: 0.2s; }
+        .main-nav ul li a {
+            display: block; padding: 14px 18px;
+            color: #475569; text-decoration: none;
+            font-weight: 600; font-size: 0.88rem;
+            transition: background 0.2s, color 0.2s;
+            border-radius: 8px; cursor: pointer;
+            position: relative;
+        }
+        .main-nav ul li a i { margin-right: 8px; color: #94a3b8; transition: color 0.2s; }
         .main-nav ul li a:hover, .main-nav ul li a.active {
             color: #0b2b5c; background: #f1f6fe;
         }
         .main-nav ul li a:hover i, .main-nav ul li a.active i { color: #fbbf24; }
 
-        /* ===== HERO ===== */
+        /* ========= HERO ========= */
         .hero {
             background: linear-gradient(135deg, #0b2b5c 0%, #1e4a8a 100%);
-            padding: 60px 30px; text-align: center; border-bottom: 4px solid #fbbf24;
+            padding: 70px 30px 60px;
+            text-align: center;
+            border-bottom: 4px solid #fbbf24;
             position: relative; overflow: hidden;
             margin-top: 78px;
         }
@@ -178,158 +206,193 @@
             background: radial-gradient(circle, rgba(251,191,36,0.08) 0%, transparent 70%);
             border-radius: 50%;
         }
+        .hero::after {
+            content: ''; position: absolute; bottom: -30%; left: -10%;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(251,191,36,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
         .hero h2 {
-            font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 900;
-            color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            font-weight: 900; color: #fff;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
             position: relative; z-index: 1;
+            letter-spacing: -0.5px;
         }
         .hero h2 i { color: #fbbf24; margin: 0 8px; }
         .hero p {
-            color: #c7d9f0; font-size: clamp(1rem, 1.5vw, 1.3rem);
-            margin-top: 12px; position: relative; z-index: 1;
+            color: #c7d9f0; font-size: clamp(1rem, 1.5vw, 1.25rem);
+            margin-top: 14px; position: relative; z-index: 1;
             max-width: 700px; margin-left: auto; margin-right: auto;
         }
         .hero .hero-badge {
-            display: inline-block; background: rgba(251,191,36,0.2);
-            color: #fbbf24; padding: 6px 24px; border-radius: 40px;
-            font-weight: 600; font-size: 0.85rem; margin-top: 16px;
-            border: 1px solid rgba(251,191,36,0.3); position: relative; z-index: 1;
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(251,191,36,0.2); color: #fbbf24;
+            padding: 8px 24px; border-radius: 40px;
+            font-weight: 600; font-size: 0.85rem;
+            margin-top: 18px; border: 1px solid rgba(251,191,36,0.3);
+            position: relative; z-index: 1;
         }
 
-        /* ===== SECTIONS ===== */
+        /* ========= SECTIONS ========= */
         .section {
-            max-width: 1280px; margin: 32px auto; padding: 28px 32px;
+            max-width: 1280px; margin: 32px auto;
+            padding: 32px 36px;
             background: #fff; border-radius: 24px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-            border: 1px solid #e9effa; transition: 0.25s;
+            border: 1px solid #e9effa;
+            transition: border-color 0.25s, box-shadow 0.25s;
         }
-        .section:hover { border-color: #fbbf24; box-shadow: 0 8px 32px rgba(11,43,92,0.06); }
+        .section:hover {
+            border-color: #fbbf24;
+            box-shadow: 0 8px 32px rgba(11,43,92,0.06);
+        }
         .section h2 {
-            font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 800;
-            color: #0b2b5c; border-left: 6px solid #fbbf24;
+            font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+            font-weight: 800; color: #0b2b5c;
+            border-left: 6px solid #fbbf24;
             padding-left: 20px; margin-bottom: 24px;
             display: flex; align-items: center; gap: 14px;
+            flex-wrap: wrap; letter-spacing: -0.3px;
         }
         .section h2 i { color: #fbbf24; }
         .sub-section {
-            background: #f8faff; padding: 20px 24px; border-radius: 16px;
-            margin-bottom: 16px; border: 1px solid #eef3fa; transition: 0.2s;
+            background: #f8faff; padding: 20px 24px;
+            border-radius: 16px; margin-bottom: 16px;
+            border: 1px solid #eef3fa;
+            transition: border-color 0.2s, background 0.2s;
         }
-        .sub-section:hover { border-color: #fbbf24; }
+        .sub-section:hover { border-color: #fbbf24; background: #fbfdff; }
         .sub-section h3 {
             color: #1a3a7a; font-weight: 700; font-size: 1.1rem;
             margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
         }
         .sub-section h3 i { color: #fbbf24; }
 
-        /* ===== STAFF GRID ===== */
+        /* ========= STAFF GRID ========= */
         .staff-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 24px; margin-top: 18px;
         }
         .staff-card {
-            background: #fff; border-radius: 20px; padding: 20px 16px;
+            background: #fff; border-radius: 20px; padding: 22px 16px;
             text-align: center; border: 1px solid #e9effa;
-            transition: 0.3s; cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.3s, box-shadow 0.35s;
+            cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.02);
             position: relative; overflow: hidden;
         }
-        .staff-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, rgba(251,191,36,0.05), transparent);
-            opacity: 0; transition: 0.3s;
-        }
-        .staff-card:hover::before { opacity: 1; }
         .staff-card:hover {
-            transform: translateY(-6px); border-color: #fbbf24;
-            box-shadow: 0 12px 32px rgba(11,43,92,0.10);
+            transform: translateY(-8px);
+            border-color: #fbbf24;
+            box-shadow: 0 16px 40px rgba(11,43,92,0.12);
         }
         .staff-card img {
             width: 100px; height: 100px; border-radius: 50%; object-fit: cover;
             border: 4px solid #fbbf24; margin-bottom: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); pointer-events: none;
+            transition: transform 0.3s ease;
         }
+        .staff-card:hover img { transform: scale(1.05); }
         .staff-card h3 { font-weight: 700; color: #0b2b5c; font-size: 1.05rem; }
         .staff-card p { font-size: 0.85rem; color: #64748b; margin: 3px 0; }
         .staff-card .category-badge {
-            display: inline-block; padding: 2px 14px; border-radius: 30px;
+            display: inline-block; padding: 3px 14px; border-radius: 30px;
             font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
             letter-spacing: 0.4px; margin-top: 6px;
         }
         .category-badge.teaching { background: #dbeafe; color: #1e40af; }
         .category-badge.non-teaching { background: #fce4ec; color: #b71c1c; }
 
-        /* ===== FILTER BUTTONS ===== */
-        .filter-group {
-            display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;
-        }
+        /* ========= FILTER ========= */
+        .filter-group { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
         .filter-btn {
-            padding: 8px 22px; border: 2px solid #dce3ef; border-radius: 40px;
+            padding: 9px 22px; border: 2px solid #dce3ef; border-radius: 40px;
             background: transparent; color: #475569; font-weight: 600;
-            font-size: 0.85rem; cursor: pointer; transition: 0.25s;
+            font-size: 0.85rem; cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             font-family: 'Inter', sans-serif;
         }
-        .filter-btn:hover { border-color: #0b2b5c; color: #0b2b5c; }
+        .filter-btn:hover {
+            border-color: #0b2b5c; color: #0b2b5c;
+            transform: translateY(-1px);
+        }
         .filter-btn.active {
             background: #0b2b5c; color: #fff; border-color: #0b2b5c;
+            box-shadow: 0 4px 12px rgba(11,43,92,0.2);
         }
 
-        /* ===== MODAL ===== */
+        /* ========= MODALS ========= */
         .modal-overlay {
-            display: none; position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%; background: rgba(0,0,0,0.55);
-            backdrop-filter: blur(6px); z-index: 200;
-            justify-content: center; align-items: center; padding: 20px;
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            z-index: 200; justify-content: center; align-items: center;
+            padding: 20px;
         }
         .modal-overlay.active { display: flex; }
         .modal-card {
             background: #fff; max-width: 500px; width: 100%;
-            border-radius: 28px; padding: 32px 28px;
-            box-shadow: 0 40px 80px rgba(0,0,0,0.25);
-            animation: fadeUp 0.3s ease; position: relative; text-align: center;
+            border-radius: 28px; padding: 34px 30px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+            animation: modalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative; text-align: center;
+        }
+        @keyframes modalIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
         .modal-card .close-btn {
             position: absolute; top: 14px; right: 20px;
             font-size: 1.8rem; color: #94a3b8; cursor: pointer;
-            background: none; border: none; transition: 0.2s;
+            background: none; border: none;
+            transition: color 0.2s, transform 0.2s;
+            width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
         }
-        .modal-card .close-btn:hover { color: #dc2626; transform: scale(1.1); }
+        .modal-card .close-btn:hover {
+            color: #dc2626; transform: scale(1.1) rotate(90deg);
+            background: rgba(239,68,68,0.08);
+        }
         .modal-card img {
             width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
-            border: 5px solid #fbbf24; margin-bottom: 12px;
-            pointer-events: none;
+            border: 5px solid #fbbf24; margin-bottom: 12px; pointer-events: none;
+            box-shadow: 0 8px 24px rgba(251,191,36,0.25);
         }
-        .modal-card h2 { font-weight: 800; color: #0b2b5c; }
-        .modal-card .designation { color: #1a4a8a; font-weight: 600; font-size: 1.05rem; }
+        .modal-card h2 { font-weight: 800; color: #0b2b5c; letter-spacing: -0.3px; }
+        .modal-card .designation {
+            color: #1a4a8a; font-weight: 600; font-size: 1.05rem; margin-top: 2px;
+        }
         .modal-card .detail-row {
-            display: flex; justify-content: space-between; padding: 8px 0;
-            border-bottom: 1px solid #e9effa; text-align: left; font-size: 0.9rem;
+            display: flex; justify-content: space-between;
+            padding: 8px 0; border-bottom: 1px solid #e9effa;
+            text-align: left; font-size: 0.9rem;
         }
         .modal-card .detail-row span:first-child { font-weight: 600; color: #475569; }
         .modal-card .detail-row span:last-child { color: #0b2b5c; }
 
-        /* ===== ANNOUNCEMENTS / DISCLOSURE ===== */
+        /* ========= LISTS ========= */
         .announcements ul, .disclosure ul { list-style: none; padding: 0; }
         .announcements li, .disclosure li {
-            padding: 12px 18px; border-bottom: 1px solid #e9effa;
+            padding: 13px 18px; border-bottom: 1px solid #e9effa;
             display: flex; align-items: center; gap: 14px;
-            transition: 0.15s; border-radius: 8px;
+            transition: background 0.15s; border-radius: 10px;
         }
         .announcements li:hover, .disclosure li:hover { background: #f8faff; }
         .announcements li i, .disclosure li i { color: #fbbf24; width: 24px; }
         .disclosure a { color: #0b2b5c; font-weight: 500; text-decoration: none; }
         .disclosure a:hover { color: #fbbf24; text-decoration: underline; }
 
-        /* ===== FORMS ===== */
+        /* ========= FORMS ========= */
         .contact-form {
-            background: #f8faff; padding: 24px; border-radius: 18px;
-            border: 1px solid #e9effa; margin-top: 12px;
+            background: #f8faff; padding: 26px;
+            border-radius: 18px; border: 1px solid #e9effa; margin-top: 12px;
         }
         .contact-form input, .contact-form textarea {
             width: 100%; padding: 14px 18px; margin: 8px 0;
             border: 1.5px solid #dce3ef; border-radius: 14px;
-            font-size: 0.95rem; background: #fff; transition: 0.2s;
+            font-size: 0.95rem; background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
             font-family: 'Inter', sans-serif;
         }
         .contact-form input:focus, .contact-form textarea:focus {
@@ -340,75 +403,392 @@
             background: linear-gradient(145deg, #0b2b5c, #1a4a8a);
             padding: 14px 36px; border: none; border-radius: 40px;
             color: #fff; font-weight: 700; font-size: 1rem;
-            cursor: pointer; transition: 0.25s;
+            cursor: pointer; transition: transform 0.25s, box-shadow 0.25s;
             box-shadow: 0 4px 16px rgba(11,43,92,0.25);
             font-family: 'Inter', sans-serif;
         }
         .contact-form button:hover {
-            transform: scale(1.02); box-shadow: 0 8px 28px rgba(11,43,92,0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(11,43,92,0.35);
         }
 
-        /* ===== FOOTER ===== */
+        /* ========= FOOTER ========= */
         footer {
-            background: #0b2b5c; color: #e0e7ff; padding: 36px 30px 28px;
-            text-align: center; border-top: 4px solid #fbbf24; margin-top: 40px;
+            background: #0b2b5c; color: #e0e7ff;
+            padding: 40px 30px 32px; text-align: center;
+            border-top: 4px solid #fbbf24; margin-top: 40px;
         }
         footer .social i {
             font-size: 1.5rem; margin: 0 14px; color: #fbbf24;
-            transition: 0.25s; cursor: default;
+            transition: transform 0.25s, color 0.25s; cursor: default;
         }
-        footer .social i:hover { color: #fff; transform: scale(1.15); }
+        footer .social i:hover { color: #fff; transform: scale(1.18); }
         footer p { font-size: 0.9rem; opacity: 0.8; }
 
         .badge {
-            background: #fbbf24; color: #0b2b5c; padding: 2px 14px;
+            background: #fbbf24; color: #0b2b5c; padding: 3px 14px;
             border-radius: 30px; font-weight: 700; font-size: 0.7rem;
             text-transform: uppercase; letter-spacing: 0.3px;
         }
 
-        /* ===== TOAST ===== */
+        /* ========= TOAST ========= */
         .toast {
-            position: fixed; bottom: 30px; right: 30px; background: #0b2b5c;
-            color: #fff; padding: 14px 26px; border-radius: 14px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15); font-weight: 500;
-            display: none; align-items: center; gap: 12px; z-index: 999;
-            animation: slideUp 0.3s ease; font-family: 'Inter', sans-serif;
+            position: fixed; bottom: 30px; right: 30px;
+            background: #0b2b5c; color: #fff;
+            padding: 14px 26px; border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            font-weight: 500; display: none; align-items: center; gap: 12px;
+            z-index: 99999; font-family: 'Inter', sans-serif;
         }
         .toast.success { background: #10b981; }
         .toast.error { background: #ef4444; }
-        .toast.show { display: flex; }
-        @keyframes slideUp { 0% { opacity:0; transform:translateY(20px); } 100% { opacity:1; transform:translateY(0); } }
+        .toast.show {
+            display: flex;
+            animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes toastIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
 
-        /* ===== PRIVACY OVERLAY ===== */
         .privacy-overlay {
             position: fixed; bottom: 10px; right: 10px;
-            font-size: 0.6rem; color: rgba(148, 163, 184, 0.2);
-            z-index: 0; pointer-events: none; letter-spacing: 1px; text-transform: uppercase;
+            font-size: 0.6rem; color: rgba(148,163,184,0.2);
+            z-index: 0; pointer-events: none;
+            letter-spacing: 1px; text-transform: uppercase;
         }
 
-        /* ===== LOADING ===== */
-        .loading-spinner {
-            text-align: center; padding: 40px; color: #94a3b8;
+        /* ========= SKELETON ========= */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f4f8 25%, #e2e8f0 50%, #f0f4f8 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
         }
-        .loading-spinner i { font-size: 2rem; display: block; margin-bottom: 12px; color: #fbbf24; }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .skeleton-card { height: 240px; border-radius: 20px; }
 
-        /* ===== RESPONSIVE ===== */
+        /* ========= FOLDER VIEW ========= */
+        .folder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 26px; padding-top: 14px; padding-bottom: 8px;
+        }
+        .folder-card {
+            position: relative; background: #fff; border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                        border-color 0.3s, box-shadow 0.4s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            border: 1px solid #e9effa;
+            margin-top: 12px;
+            animation: folderIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes folderIn {
+            0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .folder-card::before {
+            content: ''; position: absolute; top: -12px; left: 16px;
+            width: 110px; height: 12px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-radius: 8px 8px 0 0; z-index: 2;
+            transition: background 0.3s;
+        }
+        .folder-card:hover {
+            transform: translateY(-8px);
+            border-color: #fbbf24;
+            box-shadow: 0 20px 48px rgba(11,43,92,0.18);
+        }
+        .folder-card:hover::before {
+            background: linear-gradient(135deg, #fcd34d, #fbbf24);
+        }
+        .folder-cover {
+            position: relative; height: 180px;
+            background: linear-gradient(135deg, #0b2b5c, #1a4a8a);
+            border-radius: 12px 12px 0 0; overflow: hidden;
+        }
+        .folder-cover img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+        }
+        .folder-card:hover .folder-cover img { transform: scale(1.1); }
+        .folder-cover-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, transparent 45%, rgba(11,43,92,0.94) 100%);
+            display: flex; align-items: flex-end; justify-content: space-between;
+            padding: 10px 12px; pointer-events: none;
+        }
+        .folder-icon-badge {
+            background: rgba(251,191,36,0.95); color: #0b2b5c;
+            width: 34px; height: 34px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(251,191,36,0.4);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .folder-card:hover .folder-icon-badge {
+            transform: scale(1.18) rotate(-10deg);
+        }
+        .folder-count-badge {
+            background: rgba(0,0,0,0.6); color: #fff;
+            padding: 4px 10px; border-radius: 20px;
+            font-size: 0.72rem; font-weight: 600;
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            display: inline-flex; align-items: center; gap: 4px;
+        }
+        .folder-card-info { padding: 14px 16px 16px; }
+        .folder-card-info h3 {
+            color: #0b2b5c; font-size: 1.02rem; font-weight: 700;
+            margin-bottom: 4px; white-space: nowrap;
+            overflow: hidden; text-overflow: ellipsis;
+        }
+        .folder-card-info .folder-date {
+            font-size: 0.78rem; color: #64748b;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .folder-card-info .folder-date i { color: #fbbf24; }
+        .events-empty { text-align: center; padding: 48px 20px; color: #94a3b8; }
+        .events-empty i {
+            font-size: 3rem; display: block;
+            margin-bottom: 14px; color: #cbd5e1;
+        }
+
+        /* ========= FOLDER MODAL ========= */
+        .event-folder-modal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.82);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            z-index: 2000; padding: 20px; overflow-y: auto;
+        }
+        .event-folder-modal.show {
+            display: flex; align-items: flex-start; justify-content: center;
+            padding-top: 40px;
+            animation: fadeInOverlay 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .event-folder-modal-content {
+            background: #fff; border-radius: 24px;
+            max-width: 1100px; width: 100%;
+            max-height: 92vh; overflow-y: auto;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+            animation: modalIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .folder-modal-header {
+            background: linear-gradient(135deg, #0b2b5c, #1a4a8a);
+            color: #fff; padding: 22px 26px;
+            display: flex; justify-content: space-between;
+            align-items: center; gap: 16px;
+            border-bottom: 3px solid #fbbf24;
+            border-radius: 24px 24px 0 0;
+            position: sticky; top: 0; z-index: 10;
+        }
+        .folder-modal-header h3 {
+            font-size: 1.35rem; font-weight: 800;
+            color: #fff; margin-bottom: 6px;
+            display: flex; align-items: center; gap: 10px;
+            letter-spacing: -0.2px;
+        }
+        .folder-modal-header h3 i { color: #fbbf24; font-size: 1.1rem; }
+        .folder-modal-meta {
+            font-size: 0.82rem; color: #c7d9f0;
+            display: flex; gap: 16px; flex-wrap: wrap;
+        }
+        .folder-modal-meta span {
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .folder-modal-meta i { color: #fbbf24; }
+        .folder-modal-close {
+            background: rgba(255,255,255,0.15); color: #fff; border: none;
+            width: 40px; height: 40px; border-radius: 50%;
+            cursor: pointer; font-size: 1.1rem;
+            transition: background 0.25s, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0; display: flex;
+            align-items: center; justify-content: center;
+        }
+        .folder-modal-close:hover {
+            background: rgba(251,191,36,0.35);
+            color: #fbbf24;
+            transform: rotate(90deg);
+        }
+        .folder-modal-body { padding: 24px 26px 30px; }
+        .folder-modal-desc {
+            color: #475569; font-size: 0.93rem;
+            margin-bottom: 20px; padding: 14px 18px;
+            background: #f8faff;
+            border-left: 4px solid #fbbf24;
+            border-radius: 10px; line-height: 1.55;
+        }
+        .folder-modal-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 14px;
+        }
+        .event-img-wrap {
+            position: relative; display: block; width: 100%;
+            cursor: pointer; border-radius: 12px; overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .event-img-wrap img {
+            width: 100%; height: 150px; object-fit: cover; display: block;
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .event-img-wrap:hover img {
+            transform: scale(1.06); border-color: #fbbf24;
+            box-shadow: 0 8px 24px rgba(11,43,92,0.25);
+        }
+        .event-img-wrap .img-download-btn {
+            position: absolute; top: 8px; right: 8px;
+            background: rgba(11,43,92,0.88); color: #fff;
+            border: none; width: 36px; height: 36px;
+            border-radius: 10px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s, background 0.2s, transform 0.2s;
+            font-size: 0.9rem; z-index: 2;
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+        }
+        .event-img-wrap:hover .img-download-btn { opacity: 1; }
+        .event-img-wrap .img-download-btn:hover {
+            background: #fbbf24; color: #0b2b5c; transform: scale(1.15);
+        }
+        .event-img-wrap .img-zoom-hint {
+            position: absolute; bottom: 8px; left: 8px;
+            background: rgba(11,43,92,0.85); color: #fff;
+            padding: 4px 10px; border-radius: 8px;
+            font-size: 0.7rem; opacity: 0;
+            transition: opacity 0.25s; pointer-events: none;
+            backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+        }
+        .event-img-wrap:hover .img-zoom-hint { opacity: 0.95; }
+
+        /* ========= LIGHTBOX ========= */
+        #lightbox {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.98);
+            display: none; align-items: center; justify-content: center;
+            z-index: 9999; padding: 20px;
+            touch-action: pan-y; overflow: hidden;
+        }
+        #lightbox.show {
+            display: flex;
+            animation: fadeInOverlay 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #lightbox .lb-image-container {
+            position: relative; width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            pointer-events: none;
+        }
+        #lightbox img {
+            max-width: 92%; max-height: 85%; border-radius: 12px;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+            pointer-events: none; user-select: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        #lightbox.sliding img { opacity: 0.5; transform: scale(0.96); }
+        #lightbox .lb-close {
+            position: absolute; top: 20px; right: 24px; color: #fff;
+            font-size: 1.5rem; cursor: pointer;
+            background: rgba(255,255,255,0.12);
+            width: 48px; height: 48px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 20; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        }
+        #lightbox .lb-close:hover {
+            background: rgba(239,68,68,0.7); transform: rotate(90deg);
+        }
+        #lightbox .lb-download {
+            position: absolute; top: 20px; left: 24px; color: #fff;
+            font-size: 1.3rem; cursor: pointer;
+            background: rgba(251,191,36,0.35);
+            width: 48px; height: 48px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, transform 0.25s;
+            z-index: 20; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        }
+        #lightbox .lb-download:hover {
+            background: #fbbf24; color: #0b2b5c; transform: scale(1.15);
+        }
+        #lightbox .lb-nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 56px; height: 56px; border-radius: 50%;
+            background: rgba(255,255,255,0.15); color: #fff;
+            border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            transition: background 0.25s, transform 0.25s;
+            z-index: 20; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        }
+        #lightbox .lb-nav-btn:hover {
+            background: #fbbf24; color: #0b2b5c;
+            transform: translateY(-50%) scale(1.15);
+        }
+        #lightbox .lb-nav-btn:active { transform: translateY(-50%) scale(0.95); }
+        #lightbox .lb-nav-btn:disabled {
+            opacity: 0.25; cursor: not-allowed; pointer-events: none;
+        }
+        #lightbox .lb-prev { left: 24px; }
+        #lightbox .lb-next { right: 24px; }
+        #lightbox .lb-caption {
+            position: absolute; bottom: 24px; left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.75); color: #fff;
+            padding: 10px 22px; border-radius: 30px;
+            font-size: 0.85rem; max-width: 80%; text-align: center;
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            display: flex; align-items: center; gap: 12px; z-index: 20;
+        }
+        #lightbox .lb-counter {
+            background: rgba(251,191,36,0.28); color: #fbbf24;
+            padding: 3px 14px; border-radius: 20px;
+            font-weight: 700; font-size: 0.8rem;
+        }
+        #lightbox .lb-dots {
+            position: absolute; bottom: 76px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; gap: 6px; flex-wrap: wrap;
+            justify-content: center; max-width: 340px;
+            z-index: 20; padding: 8px 14px;
+            background: rgba(0,0,0,0.45); border-radius: 20px;
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+        }
+        #lightbox .lb-dots .lb-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(255,255,255,0.35); cursor: pointer;
+            transition: background 0.2s, width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none; padding: 0;
+        }
+        #lightbox .lb-dots .lb-dot.active {
+            background: #fbbf24; width: 22px; border-radius: 4px;
+        }
+
+        /* ========= RESPONSIVE ========= */
         @media (max-width: 992px) {
             .top-header .actions .nav-toggle { display: block; }
             .main-nav { display: none; }
-            .hero { margin-top: 78px; }
-            .section { margin: 16px 12px; padding: 20px 16px; }
+            .section { margin: 16px 12px; padding: 24px 20px; }
             .staff-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+            .folder-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+            .folder-cover { height: 150px; }
         }
         @media (max-width: 600px) {
+            html { scroll-padding-top: 90px; }
             .top-header { padding: 10px 16px; height: 68px; }
             .top-header.shrink { height: 52px; padding: 4px 16px; }
             .top-header .brand img { width: 42px; height: 42px; }
             .top-header.shrink .brand img { width: 32px; height: 32px; }
             .top-header .brand h1 { font-size: 0.95rem; }
-            .top-header.shrink .brand h1 { font-size: 0.8rem; }
             .hero { padding: 40px 16px; margin-top: 68px; }
-            .hero h2 { font-size: 1.8rem; }
+            .hero h2 { font-size: 1.85rem; }
+            .section { padding: 20px 16px; margin: 16px 10px; border-radius: 20px; }
+            .section h2 { font-size: 1.4rem; margin-bottom: 18px; padding-left: 14px; }
             .staff-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
             .staff-card { padding: 14px 10px; }
             .staff-card img { width: 70px; height: 70px; }
@@ -416,28 +796,51 @@
             .filter-group { gap: 6px; }
             .filter-btn { padding: 6px 14px; font-size: 0.75rem; }
             .mobile-overlay ul li a { font-size: 1rem; padding: 12px 16px; }
+            .folder-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .folder-cover { height: 120px; }
+            .folder-card::before { width: 80px; height: 10px; top: -10px; }
+            .folder-card { margin-top: 10px; }
+            .folder-card-info { padding: 10px 12px 14px; }
+            .folder-card-info h3 { font-size: 0.88rem; }
+            .folder-card-info .folder-date { font-size: 0.7rem; }
+            .folder-icon-badge { width: 28px; height: 28px; font-size: 0.8rem; }
+            .folder-count-badge { font-size: 0.65rem; padding: 3px 8px; }
+            .event-folder-modal.show { padding: 10px; padding-top: 16px; }
+            .event-folder-modal-content { max-height: 95vh; border-radius: 18px; }
+            .folder-modal-header { padding: 14px 16px; border-radius: 18px 18px 0 0; }
+            .folder-modal-header h3 { font-size: 1.05rem; }
+            .folder-modal-meta { font-size: 0.72rem; gap: 10px; }
+            .folder-modal-close { width: 34px; height: 34px; font-size: 0.95rem; }
+            .folder-modal-body { padding: 16px; }
+            .folder-modal-gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .event-img-wrap img { height: 110px; }
+            #lightbox .lb-close { top: 12px; right: 12px; width: 42px; height: 42px; font-size: 1.2rem; }
+            #lightbox .lb-download { top: 12px; left: 12px; width: 42px; height: 42px; font-size: 1.05rem; }
+            #lightbox .lb-nav-btn { width: 46px; height: 46px; font-size: 1.25rem; }
+            #lightbox .lb-prev { left: 10px; }
+            #lightbox .lb-next { right: 10px; }
+            #lightbox .lb-caption { bottom: 16px; font-size: 0.78rem; padding: 6px 14px; }
+            #lightbox .lb-dots { bottom: 62px; }
+            #lightbox .lb-dots .lb-dot { width: 6px; height: 6px; }
+            #lightbox .lb-dots .lb-dot.active { width: 16px; }
         }
         @media (max-width: 400px) { .staff-grid { grid-template-columns: 1fr; } }
         @media print { body { display: none; } }
 
-        /* ===== ANTI-HACKING: Obfuscated class names ===== */
-        ._hidden { display: none !important; }
-        ._secure { position: relative; overflow: hidden; }
-        ._secure::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: transparent;
-            pointer-events: none;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
 
-<!-- ===== TOP HEADER ===== -->
 <header class="top-header" id="topHeader">
     <div class="brand">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSahUGykh2riOuvT9dl_XjBNCA2ECP1LubS18YxSx7Sapdj7qejEIL2kjSx&s=10" alt="Logo" onerror="this.style.display='none'">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSahUGykh2riOuvT9dl_XjBNCA2ECP1LubS18YxSx7Sapdj7qejEIL2kjSx&s=10" alt="Logo" fetchpriority="high" onerror="this.style.display='none'">
         <div>
             <h1>EMRS <span>Tansar</span></h1>
             <small><i class="fas fa-check-circle" style="color:#fbbf24;"></i> CBSE Affiliated 1020011</small>
@@ -448,15 +851,15 @@
     </div>
 </header>
 
-<!-- ===== MOBILE OVERLAY MENU ===== -->
 <div class="mobile-overlay" id="mobileOverlay">
-    <button class="close-menu" id="closeMenuBtn">&times;</button>
+    <button class="close-menu" id="closeMenuBtn" aria-label="Close">&times;</button>
     <ul>
         <li><a href="#home" class="mobile-link"><i class="fas fa-home"></i> Home</a></li>
         <li><a href="#about" class="mobile-link"><i class="fas fa-info-circle"></i> About</a></li>
         <li><a href="#academics" class="mobile-link"><i class="fas fa-book-open"></i> Academics</a></li>
         <li><a href="#infrastructure" class="mobile-link"><i class="fas fa-building"></i> Infrastructure</a></li>
         <li><a href="#staff" class="mobile-link"><i class="fas fa-users"></i> Staff</a></li>
+        <li><a href="#events" class="mobile-link"><i class="fas fa-folder-open"></i> Events &amp; Gallery</a></li>
         <li><a href="#students" class="mobile-link"><i class="fas fa-user-graduate"></i> Students</a></li>
         <li><a href="#admission" class="mobile-link"><i class="fas fa-pencil-alt"></i> Admission</a></li>
         <li><a href="#results" class="mobile-link"><i class="fas fa-chart-bar"></i> Results</a></li>
@@ -465,7 +868,6 @@
     </ul>
 </div>
 
-<!-- ===== NAVIGATION (Desktop) ===== -->
 <nav class="main-nav" id="mainNav">
     <ul>
         <li><a href="#home" class="active"><i class="fas fa-home"></i> Home</a></li>
@@ -473,6 +875,7 @@
         <li><a href="#academics"><i class="fas fa-book-open"></i> Academics</a></li>
         <li><a href="#infrastructure"><i class="fas fa-building"></i> Infrastructure</a></li>
         <li><a href="#staff"><i class="fas fa-users"></i> Staff</a></li>
+        <li><a href="#events"><i class="fas fa-folder-open"></i> Events</a></li>
         <li><a href="#students"><i class="fas fa-user-graduate"></i> Students</a></li>
         <li><a href="#admission"><i class="fas fa-pencil-alt"></i> Admission</a></li>
         <li><a href="#results"><i class="fas fa-chart-bar"></i> Results</a></li>
@@ -481,14 +884,12 @@
     </ul>
 </nav>
 
-<!-- ===== HERO ===== -->
 <section class="hero">
     <h2><i class="fas fa-graduation-cap"></i> Empowering Future Leaders <i class="fas fa-star"></i></h2>
     <p>Excellence in education, character, and innovation — shaping the leaders of tomorrow.</p>
     <span class="hero-badge"><i class="fas fa-award"></i> Top CBSE School in Sidhi</span>
 </section>
 
-<!-- ===== HOME ===== -->
 <section class="section" id="home">
     <h2><i class="fas fa-school"></i> Welcome to EMRS Tansar</h2>
     <div class="sub-section">
@@ -496,7 +897,6 @@
     </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
 <section class="section" id="about">
     <h2><i class="fas fa-flag"></i> About Us</h2>
     <div class="sub-section" id="vision"><h3><i class="fas fa-eye"></i> Vision</h3><p>To nurture responsible global citizens with integrity, knowledge, and compassion.</p></div>
@@ -505,7 +905,6 @@
     <div class="sub-section" id="affiliation"><h3><i class="fas fa-certificate"></i> Affiliation</h3><p><span class="badge">CBSE</span> Affiliation No: 1020011 · Valid till 2030</p></div>
 </section>
 
-<!-- ===== ACADEMICS ===== -->
 <section class="section" id="academics">
     <h2><i class="fas fa-graduation-cap"></i> Academics</h2>
     <div class="sub-section" id="curriculum"><h3><i class="fas fa-book"></i> Curriculum</h3><p>CBSE curriculum for classes VI–XII with skill-based electives.</p></div>
@@ -514,7 +913,6 @@
     <div class="sub-section" id="circulars"><h3><i class="fas fa-bullhorn"></i> CBSE Circulars</h3><p>Latest circulars are displayed on the school notice board.</p></div>
 </section>
 
-<!-- ===== INFRASTRUCTURE ===== -->
 <section class="section" id="infrastructure">
     <h2><i class="fas fa-laptop-house"></i> Infrastructure</h2>
     <div class="sub-section" id="classrooms"><h3><i class="fas fa-chalkboard"></i> Classrooms</h3><p>30+ smart classrooms with digital boards and ergonomic seating.</p></div>
@@ -523,7 +921,6 @@
     <div class="sub-section" id="certificates"><h3><i class="fas fa-shield-alt"></i> Certificates</h3><p>Building Safety · Fire Safety · Sanitation (available at school office)</p></div>
 </section>
 
-<!-- ===== STAFF ===== -->
 <section class="section" id="staff">
     <h2><i class="fas fa-users"></i> Our Staff <span class="badge">2:1 Ratio</span></h2>
     <div class="filter-group">
@@ -532,18 +929,30 @@
         <button class="filter-btn" onclick="filterStaff('Non-Teaching')">👔 Non-Teaching</button>
     </div>
     <div class="staff-grid" id="staffList">
-        <div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading staff...</div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
     </div>
 </section>
 
-<!-- ===== STAFF MODAL ===== -->
+<section class="section" id="events">
+    <h2><i class="fas fa-folder-open"></i> Events &amp; Gallery <span class="badge" id="eventsCountBadge" style="display:none;">0</span></h2>
+    <p style="color:#64748b; margin-bottom:20px; font-size:0.95rem;">
+        <i class="fas fa-folder-open" style="color:#fbbf24;"></i>
+        Click any folder to open and browse photos. Inside, click an image to open slideshow — then swipe or use arrows.
+    </p>
+    <div id="eventsContainer">
+        <div class="skeleton skeleton-card" style="max-width:260px;"></div>
+    </div>
+</section>
+
 <div class="modal-overlay" id="staffModal">
     <div class="modal-card">
-        <button class="close-btn" onclick="closeModal()">&times;</button>
-        <img id="modalImg" src="" alt="Staff">
+        <button class="close-btn" onclick="closeModal()" aria-label="Close">&times;</button>
+        <img id="modalImg" src="" alt="">
         <h2 id="modalName">Name</h2>
         <p class="designation" id="modalDesignation">Designation</p>
-        <div style="margin:14px 0;">
+        <div style="margin:16px 0;">
             <div class="detail-row"><span>Qualification</span><span id="modalQual">—</span></div>
             <div class="detail-row"><span>Subject</span><span id="modalSubject">—</span></div>
             <div class="detail-row"><span>Experience</span><span id="modalExperience">—</span></div>
@@ -555,7 +964,6 @@
     </div>
 </div>
 
-<!-- ===== STUDENTS ===== -->
 <section class="section" id="students">
     <h2><i class="fas fa-user-graduate"></i> Students</h2>
     <div class="sub-section" id="enrollment"><h3><i class="fas fa-address-book"></i> Total Enrollment</h3><p><strong>400</strong> students (VI–XII)</p></div>
@@ -563,7 +971,6 @@
     <div class="sub-section" id="transfer-certificates"><h3><i class="fas fa-file-signature"></i> Transfer Certificates</h3><p>Available at the school office.</p></div>
 </section>
 
-<!-- ===== ADMISSION ===== -->
 <section class="section" id="admission">
     <h2><i class="fas fa-pencil-alt"></i> Online Admission 2025-26</h2>
     <div class="sub-section">
@@ -581,20 +988,18 @@
     </div>
 </section>
 
-<!-- ===== RESULTS ===== -->
 <section class="section" id="results">
     <h2><i class="fas fa-chart-bar"></i> Student Results</h2>
     <div class="sub-section">
         <p>Enter Roll Number to view results.</p>
         <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;">
             <input type="text" placeholder="Enter Roll No" id="rollInput" style="flex:1; min-width:180px; padding:12px 18px; border:1.5px solid #dce3ef; border-radius:14px; font-family:'Inter',sans-serif;">
-            <button onclick="fetchResult()" style="background:#0b2b5c; color:#fff; border:none; padding:12px 32px; border-radius:40px; font-weight:700; cursor:pointer; transition:0.2s; font-family:'Inter',sans-serif;"><i class="fas fa-search"></i> Get Result</button>
+            <button onclick="fetchResult()" style="background:#0b2b5c; color:#fff; border:none; padding:12px 32px; border-radius:40px; font-weight:700; cursor:pointer; font-family:'Inter',sans-serif;"><i class="fas fa-search"></i> Get Result</button>
         </div>
         <div id="resultDisplay" style="margin-top:18px; background:#f1f6fe; padding:20px; border-radius:16px;"></div>
     </div>
 </section>
 
-<!-- ===== DISCLOSURE ===== -->
 <section class="section" id="disclosure">
     <h2><i class="fas fa-file-alt"></i> Mandatory Disclosure</h2>
     <div class="disclosure">
@@ -602,7 +1007,6 @@
     </div>
 </section>
 
-<!-- ===== CONTACT ===== -->
 <section class="section" id="contact">
     <h2><i class="fas fa-address-card"></i> Contact Us</h2>
     <div class="sub-section">
@@ -619,15 +1023,13 @@
     </div>
 </section>
 
-<!-- ===== ANNOUNCEMENTS ===== -->
 <section class="section announcements">
     <h2><i class="fas fa-bullhorn"></i> Announcements</h2>
     <ul id="announcementList"></ul>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer>
-    <p style="margin-bottom:10px;">&copy; 2025 EMRS Tansar · All Rights Reserved</p>
+    <p style="margin-bottom:12px;">&copy; 2025 EMRS Tansar · All Rights Reserved</p>
     <div class="social">
         <i class="fab fa-facebook"></i>
         <i class="fab fa-instagram"></i>
@@ -636,343 +1038,725 @@
     </div>
 </footer>
 
-<!-- ===== PRIVACY OVERLAY ===== -->
 <div class="privacy-overlay">Protected Content</div>
-
-<!-- ===== TOAST ===== -->
 <div id="toast" class="toast"><i class="fas fa-check-circle"></i> <span id="toastMsg">Success</span></div>
 
-<!-- ===== FIREBASE SDKs (Minified + Obfuscated) ===== -->
+<!-- ===== FOLDER MODAL ===== -->
+<div class="event-folder-modal" id="eventFolderModal">
+    <div class="event-folder-modal-content">
+        <div class="folder-modal-header">
+            <div style="flex:1; min-width:0;">
+                <h3><i class="fas fa-folder-open"></i> <span id="folderModalTitle">Event</span></h3>
+                <div class="folder-modal-meta">
+                    <span><i class="fas fa-calendar"></i> <span id="folderModalDate">—</span></span>
+                    <span><i class="fas fa-images"></i> <span id="folderModalCount">0 photos</span></span>
+                </div>
+            </div>
+            <button class="folder-modal-close" onclick="closeFolderModal()" aria-label="Close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="folder-modal-body" id="folderModalBody"></div>
+    </div>
+</div>
+
+<!-- ===== LIGHTBOX ===== -->
+<div id="lightbox">
+    <div class="lb-close" onclick="closeLightbox()" title="Close (ESC)"><i class="fas fa-times"></i></div>
+    <div class="lb-download" onclick="downloadLightboxImage()" title="Download"><i class="fas fa-download"></i></div>
+    <button class="lb-nav-btn lb-prev" id="lightboxPrev" onclick="prevImage()" title="Previous (←)">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="lb-nav-btn lb-next" id="lightboxNext" onclick="nextImage()" title="Next (→)">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+    <div class="lb-image-container"><img id="lightboxImg" src="" alt=""></div>
+    <div class="lb-dots" id="lightboxDots"></div>
+    <div class="lb-caption" id="lightboxCaption">
+        <span id="lightboxCaptionText"></span>
+        <span class="lb-counter" id="lightboxCounter"></span>
+    </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-    // ===== SECURE FIREBASE CONFIG (Obfuscated) =====
-    (function(){
-        // Obfuscated config - hidden from casual view
-        const _cfg = {
-            apiKey: "AIzaSyDxJgFPLEN4ZRs0XaKBByPgVpUMsJSXH7E",
-            authDomain: "emrstansarschool.firebaseapp.com",
-            databaseURL: "https://emrstansarschool-default-rtdb.firebaseio.com",
-            projectId: "emrstansarschool",
-            storageBucket: "emrstansarschool.firebasestorage.app",
-            messagingSenderId: "948981641661",
-            appId: "1:948981641661:web:fcf8f4341d08829d4662d4"
-        };
-        
-        let _db, _firestore;
-        let _ready = false;
-        
+(function() {
+    'use strict';
+
+    // ===== FIREBASE CONFIG =====
+    const _cfg = {
+        apiKey: "AIzaSyDxJgFPLEN4ZRs0XaKBByPgVpUMsJSXH7E",
+        authDomain: "emrstansarschool.firebaseapp.com",
+        databaseURL: "https://emrstansarschool-default-rtdb.firebaseio.com",
+        projectId: "emrstansarschool",
+        storageBucket: "emrstansarschool.firebasestorage.app",
+        messagingSenderId: "948981641661",
+        appId: "1:948981641661:web:fcf8f4341d08829d4662d4"
+    };
+
+    let _db = null, _firestore = null, _ready = false;
+    try {
+        firebase.initializeApp(_cfg);
+        _db = firebase.database();
+        _firestore = firebase.firestore();
+        _firestore.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+        _ready = true;
+    } catch(e) { console.error('Firebase init failed:', e); }
+
+    // ===== HELPERS =====
+    function _esc(s) {
+        if (s === null || s === undefined) return '';
+        return String(s).replace(/[&<>"']/g, c => ({
+            '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        }[c]));
+    }
+
+    // ===== HEADER HIDE/SHOW MANAGER =====
+    // Tracks which modals are open; header hides if ANY modal is open
+    const _modalStack = new Set();
+
+    function _pushModal(id) {
+        _modalStack.add(id);
+        document.body.classList.add('header-hidden');
+    }
+    function _popModal(id) {
+        _modalStack.delete(id);
+        if (_modalStack.size === 0) {
+            document.body.classList.remove('header-hidden');
+        }
+    }
+
+    // ===== ANTI-COPY =====
+    document.addEventListener('contextmenu', e => { e.preventDefault(); return false; });
+    document.addEventListener('keydown', e => {
+        if (e.ctrlKey && ['c','u','s','p','C','U','S','P'].includes(e.key)) { e.preventDefault(); return false; }
+        if (e.key === 'F12') { e.preventDefault(); return false; }
+        if (e.ctrlKey && e.shiftKey && ['I','i','J','j','C','c'].includes(e.key)) { e.preventDefault(); return false; }
+    });
+    document.addEventListener('selectstart', e => { e.preventDefault(); return false; });
+    document.addEventListener('mousedown', e => { if (e.button === 2) { e.preventDefault(); return false; } });
+    document.addEventListener('dragstart', e => { e.preventDefault(); return false; });
+
+    // ===== THROTTLED SCROLL =====
+    let _scrollTicking = false;
+    const _topHeader = document.getElementById('topHeader');
+    window.addEventListener('scroll', () => {
+        if (!_scrollTicking) {
+            requestAnimationFrame(() => {
+                if (window.scrollY > 50) _topHeader.classList.add('shrink');
+                else _topHeader.classList.remove('shrink');
+                _scrollTicking = false;
+            });
+            _scrollTicking = true;
+        }
+    }, { passive: true });
+
+    // ===== MOBILE MENU =====
+    const _menu = document.getElementById('mobileOverlay');
+    const _toggle = document.getElementById('menuToggle');
+    const _closeBtn = document.getElementById('closeMenuBtn');
+    const _links = document.querySelectorAll('.mobile-link');
+
+    function _openMenu() {
+        _menu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        _pushModal('mobileMenu');
+    }
+    function _closeMenu() {
+        _menu.classList.remove('open');
+        document.body.style.overflow = 'auto';
+        _popModal('mobileMenu');
+    }
+
+    _toggle.addEventListener('click', e => {
+        e.stopPropagation();
+        _menu.classList.contains('open') ? _closeMenu() : _openMenu();
+    });
+    _closeBtn.addEventListener('click', _closeMenu);
+    _links.forEach(l => l.addEventListener('click', e => {
+        _closeMenu();
+        const t = document.querySelector(l.getAttribute('href'));
+        if (t) { e.preventDefault(); setTimeout(() => t.scrollIntoView({ behavior: 'smooth' }), 300); }
+    }));
+    _menu.addEventListener('click', e => { if (e.target === _menu) _closeMenu(); });
+
+    // ===== TOAST =====
+    function _toast(msg, type = 'success') {
+        const t = document.getElementById('toast');
+        t.className = `toast ${type}`;
+        document.getElementById('toastMsg').textContent = msg;
+        t.classList.add('show');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // ===== DOWNLOAD =====
+    async function _downloadImage(url, filename) {
         try {
-            firebase.initializeApp(_cfg);
-            _db = firebase.database();
-            _firestore = firebase.firestore();
-            _ready = true;
-        } catch(e) { console.error('Init error'); }
+            _toast('Downloading...', 'success');
+            const response = await fetch(url, { mode: 'cors' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const blob = await response.blob();
+            const blobUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = blobUrl;
+            a.download = filename || _getFilenameFromUrl(url);
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+            _toast('Image downloaded! ✓', 'success');
+        } catch (err) {
+            console.error('Download failed:', err);
+            try {
+                window.open(url, '_blank', 'noopener');
+                _toast('Opened in new tab — save from there', 'success');
+            } catch (e) { _toast('Download failed. Try again.', 'error'); }
+        }
+    }
 
-        // ===== ANTI-COPY: Disable all shortcuts =====
-        document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
-        document.addEventListener('keydown', function(e) {
-            // Block Ctrl+C, Ctrl+U, Ctrl+S, Ctrl+P, F12, Ctrl+Shift+I, Ctrl+Shift+J
-            if (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'p' || e.key === 'C' || e.key === 'U' || e.key === 'S' || e.key === 'P')) {
-                e.preventDefault(); return false;
-            }
-            if (e.key === 'F12') { e.preventDefault(); return false; }
-            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j')) {
-                e.preventDefault(); return false;
-            }
-            // Block Ctrl+Shift+C (Inspect Element)
-            if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) {
-                e.preventDefault(); return false;
-            }
-        });
+    function _getFilenameFromUrl(url) {
+        try {
+            const parts = url.split('/');
+            const last = parts[parts.length - 1].split('?')[0];
+            return decodeURIComponent(last) || 'image.jpg';
+        } catch (e) { return 'image.jpg'; }
+    }
 
-        // ===== ANTI-COPY: Prevent text selection via mouse =====
-        document.addEventListener('selectstart', function(e) { e.preventDefault(); return false; });
-        document.addEventListener('mousedown', function(e) {
-            if (e.button === 2) { e.preventDefault(); return false; }
-        });
+    // ===== LIGHTBOX =====
+    let _lightboxImages = [];
+    let _lightboxIndex = 0;
+    let _lightboxTitle = '';
+    let _touchStartX = 0, _touchStartY = 0, _touchStartTime = 0;
 
-        // ===== ANTI-COPY: Disable drag =====
-        document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+    function _preloadAdjacent() {
+        const urls = [];
+        if (_lightboxIndex > 0) urls.push(_lightboxImages[_lightboxIndex - 1]);
+        if (_lightboxIndex < _lightboxImages.length - 1) urls.push(_lightboxImages[_lightboxIndex + 1]);
+        urls.forEach(u => { const img = new Image(); img.src = u; });
+    }
 
-        // ===== HEADER SHRINK =====
-        window.addEventListener('scroll', function() {
-            const h = document.getElementById('topHeader');
-            if (window.scrollY > 50) h.classList.add('shrink');
-            else h.classList.remove('shrink');
-        });
+    window.openLightbox = function(images, index, title) {
+        if (!Array.isArray(images)) images = [images];
+        index = Math.max(0, Math.min(index, images.length - 1));
+        _lightboxImages = images;
+        _lightboxIndex = index;
+        _lightboxTitle = title || '';
+        _renderLightbox();
+        document.getElementById('lightbox').classList.add('show');
+        document.body.style.overflow = 'hidden';
+        _pushModal('lightbox');
+        _preloadAdjacent();
+    };
 
-        // ===== MOBILE MENU =====
-        const _menu = document.getElementById('mobileOverlay');
-        const _toggle = document.getElementById('menuToggle');
-        const _close = document.getElementById('closeMenuBtn');
-        const _links = document.querySelectorAll('.mobile-link');
+    function _renderLightbox() {
+        const lb = document.getElementById('lightbox');
+        const imgEl = document.getElementById('lightboxImg');
+        const url = _lightboxImages[_lightboxIndex];
+        if (!url) return;
 
-        function _openMenu() { _menu.classList.add('open'); document.body.style.overflow = 'hidden'; }
-        function _closeMenu() { _menu.classList.remove('open'); document.body.style.overflow = 'auto'; }
+        lb.classList.add('sliding');
+        setTimeout(() => {
+            imgEl.src = url;
+            lb.classList.remove('sliding');
+        }, 60);
 
-        _toggle.addEventListener('click', function(e) {
-            e.stopPropagation();
-            if (_menu.classList.contains('open')) _closeMenu();
-            else _openMenu();
-        });
-        _close.addEventListener('click', _closeMenu);
-        _links.forEach(l => {
-            l.addEventListener('click', function(e) {
-                _closeMenu();
-                const t = document.querySelector(this.getAttribute('href'));
-                if (t) { e.preventDefault(); setTimeout(() => t.scrollIntoView({ behavior: 'smooth' }), 300); }
+        const capEl = document.getElementById('lightboxCaption');
+        const capText = document.getElementById('lightboxCaptionText');
+        const counter = document.getElementById('lightboxCounter');
+
+        if (_lightboxImages.length > 1) {
+            capEl.style.display = 'flex';
+            capText.textContent = _lightboxTitle || '';
+            counter.textContent = `${_lightboxIndex + 1} / ${_lightboxImages.length}`;
+            counter.style.display = 'inline-block';
+        } else if (_lightboxTitle) {
+            capEl.style.display = 'flex';
+            capText.textContent = _lightboxTitle;
+            counter.style.display = 'none';
+        } else {
+            capEl.style.display = 'none';
+        }
+
+        const prevBtn = document.getElementById('lightboxPrev');
+        const nextBtn = document.getElementById('lightboxNext');
+        if (_lightboxImages.length > 1) {
+            prevBtn.style.display = 'flex';
+            nextBtn.style.display = 'flex';
+            prevBtn.disabled = _lightboxIndex === 0;
+            nextBtn.disabled = _lightboxIndex === _lightboxImages.length - 1;
+        } else {
+            prevBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
+        }
+
+        const dotsEl = document.getElementById('lightboxDots');
+        if (_lightboxImages.length > 1 && _lightboxImages.length <= 30) {
+            dotsEl.innerHTML = '';
+            dotsEl.style.display = 'flex';
+            _lightboxImages.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'lb-dot' + (i === _lightboxIndex ? ' active' : '');
+                dot.onclick = (e) => { e.stopPropagation(); _goToImage(i); };
+                dot.title = `Image ${i + 1}`;
+                dotsEl.appendChild(dot);
             });
-        });
-        _menu.addEventListener('click', function(e) { if (e.target === this) _closeMenu(); });
-        document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && _menu.classList.contains('open')) _closeMenu(); });
+        } else {
+            dotsEl.style.display = 'none';
+        }
+    }
 
-        // ===== TOAST =====
-        function _toast(msg, type = 'success') {
-            const t = document.getElementById('toast');
-            t.className = `toast ${type}`;
-            document.getElementById('toastMsg').textContent = msg;
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 3000);
+    function _goToImage(idx) {
+        if (idx < 0 || idx >= _lightboxImages.length) return;
+        _lightboxIndex = idx;
+        _renderLightbox();
+        _preloadAdjacent();
+    }
+
+    window.nextImage = () => { if (_lightboxIndex < _lightboxImages.length - 1) _goToImage(_lightboxIndex + 1); };
+    window.prevImage = () => { if (_lightboxIndex > 0) _goToImage(_lightboxIndex - 1); };
+
+    window.closeLightbox = () => {
+        document.getElementById('lightbox').classList.remove('show');
+        document.getElementById('lightboxImg').src = '';
+        _lightboxImages = [];
+        _lightboxIndex = 0;
+        _lightboxTitle = '';
+        _popModal('lightbox');
+        if (_modalStack.size === 0) document.body.style.overflow = 'auto';
+    };
+
+    window.downloadLightboxImage = () => {
+        const url = _lightboxImages[_lightboxIndex];
+        if (!url) return;
+        const safeTitle = (_lightboxTitle || 'image').replace(/[^a-zA-Z0-9]+/g, '_');
+        _downloadImage(url, `${safeTitle}_${_lightboxIndex + 1}.jpg`);
+    };
+
+    window.handleImageClick = (el) => {
+        const wrap = el.closest('.event-img-wrap');
+        if (!wrap) return;
+        const idx = parseInt(wrap.dataset.index || '0', 10) - 1;
+        const title = wrap.dataset.title || '';
+        let images;
+        try { images = JSON.parse(wrap.dataset.images || '[]'); }
+        catch (e) { images = [wrap.dataset.url]; }
+        if (!images.length) images = [wrap.dataset.url];
+        window.openLightbox(images, Math.max(0, idx), title);
+    };
+
+    window.handleImageDownload = (el) => {
+        const wrap = el.closest('.event-img-wrap');
+        if (!wrap) return;
+        const title = wrap.dataset.title || 'event';
+        const index = wrap.dataset.index || '1';
+        const safeTitle = title.replace(/[^a-zA-Z0-9]+/g, '_');
+        _downloadImage(wrap.dataset.url, `${safeTitle}_${index}.jpg`);
+    };
+
+    // ===== TOUCH SWIPE =====
+    const _lbEl = document.getElementById('lightbox');
+    _lbEl.addEventListener('touchstart', e => {
+        if (!_lbEl.classList.contains('show') || e.touches.length !== 1) return;
+        _touchStartX = e.touches[0].clientX;
+        _touchStartY = e.touches[0].clientY;
+        _touchStartTime = Date.now();
+    }, { passive: true });
+
+    _lbEl.addEventListener('touchend', e => {
+        if (!_lbEl.classList.contains('show') || _touchStartX === 0) return;
+        const dx = e.changedTouches[0].clientX - _touchStartX;
+        const dy = e.changedTouches[0].clientY - _touchStartY;
+        const dt = Date.now() - _touchStartTime;
+        if (dt < 600 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            dx < 0 ? window.nextImage() : window.prevImage();
+        }
+        _touchStartX = 0;
+        _touchStartY = 0;
+    }, { passive: true });
+
+    _lbEl.addEventListener('click', e => {
+        if (e.target === _lbEl || e.target.classList.contains('lb-image-container')) {
+            window.closeLightbox();
+        }
+    });
+
+    // ===== KEYBOARD =====
+    document.addEventListener('keydown', e => {
+        const lbOpen = document.getElementById('lightbox').classList.contains('show');
+        const folderOpen = document.getElementById('eventFolderModal').classList.contains('show');
+        const staffModalOpen = document.getElementById('staffModal').classList.contains('active');
+        if (e.key === 'Escape') {
+            if (lbOpen) window.closeLightbox();
+            else if (folderOpen) window.closeFolderModal();
+            else if (staffModalOpen) window.closeModal();
+            else if (_menu.classList.contains('open')) _closeMenu();
+        }
+        if (lbOpen) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); window.prevImage(); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); window.nextImage(); }
+        }
+    });
+
+    // ===== EVENTS — FOLDER VIEW =====
+    let _eventsCache = [];
+
+    function _loadEvents() {
+        const container = document.getElementById('eventsContainer');
+        if (!_ready || !_firestore) {
+            container.innerHTML = `<div class="events-empty"><i class="fas fa-exclamation-triangle"></i>Unable to load events.</div>`;
+            return;
         }
 
-        // ============================================================
-        // ===== STAFF - LOAD FROM FIRESTORE (HIDDEN SOURCE) =====
-        // ============================================================
-        let _filter = '';
-        let _staff = [];
-
-        function _loadStaff() {
-            const container = document.getElementById('staffList');
-            container.innerHTML = `<div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading staff...</div>`;
-            
-            if (!_ready || !_firestore) {
-                container.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:#dc2626;">⚠️ Unable to load data. Please try again later.</p>`;
-                return;
-            }
-
-            _firestore.collection('staff')
-                .orderBy('timestamp', 'desc')
-                .onSnapshot(snap => {
-                    if (snap.empty) {
-                        container.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:#94a3b8;">No staff records available.</p>`;
-                        _staff = [];
-                        return;
-                    }
-
-                    _staff = [];
-                    snap.forEach(doc => {
-                        const d = doc.data();
-                        _staff.push({ id: doc.id, ...d });
-                    });
-                    
-                    _renderStaff(_staff);
-                }, err => {
-                    container.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:#dc2626;">⚠️ Unable to load data. Please try again later.</p>`;
-                });
-        }
-
-        function _renderStaff(data) {
-            const container = document.getElementById('staffList');
+        const handleSnap = (snap) => {
             container.innerHTML = '';
-            let count = 0;
-            
-            data.forEach(s => {
-                if (_filter && s.category !== _filter) return;
-                count++;
+            const events = [];
+            snap.forEach(doc => {
+                const d = doc.data();
+                if (d && d.timestamp) events.push({ id: doc.id, ...d });
+            });
+            events.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+            if (!events.length) {
+                document.getElementById('eventsCountBadge').style.display = 'none';
+                container.innerHTML = `<div class="events-empty"><i class="fas fa-folder-open"></i><p style="font-size:1.05rem;">No event folders yet.</p></div>`;
+                return;
+            }
+
+            _eventsCache = [];
+            const grid = document.createElement('div');
+            grid.className = 'folder-grid';
+
+            events.forEach((e, i) => {
+                const imgs = Array.isArray(e.images) ? e.images : (e.images ? Object.values(e.images) : []);
+                if (!imgs.length) return;
+                const idx = _eventsCache.length;
+                _eventsCache.push({ id: e.id, title: e.title || 'Event', date: e.date || '', description: e.description || '', images: imgs });
+
                 const card = document.createElement('div');
-                card.className = 'staff-card';
-                const cls = s.category === 'Teaching' ? 'teaching' : 'non-teaching';
-                const img = s.imageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name || 'Staff')}&size=100&background=fbbf24&color=0b2b5c`;
+                card.className = 'folder-card';
+                card.style.animationDelay = `${Math.min(i * 60, 400)}ms`;
+                card.onclick = () => window.openFolderModal(idx);
                 card.innerHTML = `
-                    <img src="${img}" onerror="this.src='https://ui-avatars.com/api/?name=Staff&size=100&background=fbbf24&color=0b2b5c'">
-                    <h3>${s.name || 'Unknown'}</h3>
-                    <p><strong>${s.designation || 'N/A'}</strong></p>
-                    <p>📘 ${s.subject || '—'}</p>
-                    <span class="category-badge ${cls}">${s.category || 'N/A'}</span>
+                    <div class="folder-cover">
+                        <img src="${_esc(imgs[0])}" loading="lazy" decoding="async" alt="${_esc(e.title || 'Event')}" onerror="this.style.opacity='0.25'">
+                        <div class="folder-cover-overlay">
+                            <div class="folder-icon-badge"><i class="fas fa-folder-open"></i></div>
+                            <span class="folder-count-badge"><i class="fas fa-images"></i> ${imgs.length}</span>
+                        </div>
+                    </div>
+                    <div class="folder-card-info">
+                        <h3>${_esc(e.title || 'Untitled')}</h3>
+                        <div class="folder-date"><i class="fas fa-calendar"></i> ${_esc(e.date || '—')}</div>
+                    </div>
                 `;
-                card.addEventListener('click', () => _openModal(s));
-                container.appendChild(card);
+                grid.appendChild(card);
             });
-            
-            if (!count) {
-                container.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:#94a3b8;">No staff found matching the filter.</p>`;
+
+            if (_eventsCache.length) {
+                container.appendChild(grid);
+                const badge = document.getElementById('eventsCountBadge');
+                badge.textContent = _eventsCache.length;
+                badge.style.display = 'inline-block';
+            } else {
+                document.getElementById('eventsCountBadge').style.display = 'none';
+                container.innerHTML = `<div class="events-empty"><i class="fas fa-folder-open"></i><p style="font-size:1.05rem;">No event folders yet.</p></div>`;
             }
-        }
-
-        // ===== MODAL =====
-        function _openModal(s) {
-            const img = s.imageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name || 'Staff')}&size=130&background=fbbf24&color=0b2b5c`;
-            document.getElementById('modalImg').src = img;
-            document.getElementById('modalName').textContent = s.name || 'Unknown';
-            document.getElementById('modalDesignation').textContent = s.designation || 'N/A';
-            document.getElementById('modalQual').textContent = s.qualification || '—';
-            document.getElementById('modalSubject').textContent = s.subject || '—';
-            document.getElementById('modalExperience').textContent = s.experience || '—';
-            document.getElementById('modalEmail').textContent = s.email || '—';
-            document.getElementById('modalPhone').textContent = s.phone || '—';
-            document.getElementById('modalCategory').textContent = s.category || '—';
-            document.getElementById('modalBio').textContent = s.bio || '—';
-            document.getElementById('staffModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-        window.closeModal = function() {
-            document.getElementById('staffModal').classList.remove('active');
-            document.body.style.overflow = 'auto';
         };
-        document.getElementById('staffModal').addEventListener('click', function(e) {
-            if (e.target === this) window.closeModal();
-        });
 
-        // ===== FILTER =====
-        window.filterStaff = function(cat) {
-            _filter = cat;
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            const btns = document.querySelectorAll('.filter-btn');
-            if (cat === '') btns[0].classList.add('active');
-            else if (cat === 'Teaching') btns[1].classList.add('active');
-            else if (cat === 'Non-Teaching') btns[2].classList.add('active');
+        try {
+            _firestore.collection('events').orderBy('timestamp', 'desc').onSnapshot(handleSnap, err => {
+                console.warn('Ordered query failed, trying unordered:', err.code);
+                _firestore.collection('events').onSnapshot(handleSnap, err2 => {
+                    console.error('Events load error:', err2);
+                    let friendly = 'Unable to load events.';
+                    if (err2.code === 'permission-denied') friendly = 'Permission denied — Firestore rules में "events" allow करें।';
+                    container.innerHTML = `<div class="events-empty"><i class="fas fa-exclamation-triangle"></i>${friendly}</div>`;
+                });
+            });
+        } catch (e) {
+            console.error('Events load exception:', e);
+            container.innerHTML = `<div class="events-empty"><i class="fas fa-exclamation-triangle"></i>Unable to load events.</div>`;
+        }
+    }
+
+    window.openFolderModal = (idx) => {
+        const e = _eventsCache[idx];
+        if (!e) return;
+        document.getElementById('folderModalTitle').textContent = e.title;
+        document.getElementById('folderModalDate').textContent = e.date || '—';
+        document.getElementById('folderModalCount').textContent = `${e.images.length} photo${e.images.length !== 1 ? 's' : ''}`;
+
+        const imagesJson = JSON.stringify(e.images).replace(/"/g, '&quot;');
+        const body = document.getElementById('folderModalBody');
+        body.innerHTML = `
+            ${e.description ? `<div class="folder-modal-desc"><i class="fas fa-info-circle" style="color:#fbbf24;"></i> ${_esc(e.description)}</div>` : ''}
+            <div class="folder-modal-gallery">
+                ${e.images.map((u, i) => `
+                    <div class="event-img-wrap" data-url="${_esc(u)}" data-title="${_esc(e.title)}" data-index="${i + 1}" data-images="${imagesJson}" onclick="handleImageClick(this)">
+                        <img src="${_esc(u)}" loading="lazy" decoding="async" alt="${_esc(e.title)} ${i + 1}" onerror="this.style.opacity='0.25'">
+                        <button class="img-download-btn" onclick="event.stopPropagation(); handleImageDownload(this)" title="Download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <span class="img-zoom-hint">🔍 Click to view</span>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+
+        document.getElementById('eventFolderModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
+        _pushModal('folderModal');
+        document.querySelector('.event-folder-modal-content').scrollTop = 0;
+
+        e.images.slice(0, 3).forEach(u => { const img = new Image(); img.src = u; });
+    };
+
+    window.closeFolderModal = () => {
+        document.getElementById('eventFolderModal').classList.remove('show');
+        _popModal('folderModal');
+        if (_modalStack.size === 0) document.body.style.overflow = 'auto';
+    };
+
+    document.getElementById('eventFolderModal').addEventListener('click', e => {
+        if (e.target === e.currentTarget) window.closeFolderModal();
+    });
+
+    // ===== STAFF =====
+    let _filter = '';
+    let _staff = [];
+
+    function _loadStaff() {
+        const container = document.getElementById('staffList');
+        if (!_ready || !_firestore) {
+            container.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:#dc2626;">⚠️ Unable to load staff.</p>`;
+            return;
+        }
+
+        const handleSnap = (snap) => {
+            const data = [];
+            snap.forEach(doc => {
+                const d = doc.data();
+                if (d && d.timestamp) data.push({ id: doc.id, ...d });
+            });
+            data.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            _staff = data;
             _renderStaff(_staff);
-            document.getElementById('staff').scrollIntoView({ behavior: 'smooth' });
-            _closeMenu();
         };
 
-        // ============================================================
-        // ===== PUBLIC FUNCTIONS =====
-        // ============================================================
-
-        // Announcements
-        function _loadAnnouncements() {
-            if (_db) {
-                _db.ref('announcements').orderByChild('timestamp').limitToLast(10).on('value', snap => {
-                    const list = document.getElementById('announcementList');
-                    list.innerHTML = '';
-                    const data = snap.val();
-                    if (data) {
-                        Object.keys(data).reverse().forEach(key => {
-                            const item = data[key];
-                            const li = document.createElement('li');
-                            li.innerHTML = `<i class="fas fa-bell" style="color:#fbbf24;"></i> ${item.text || 'No text'}`;
-                            list.appendChild(li);
-                        });
-                    }
-                });
-            }
-        }
-
-        // Documents
-        function _loadDocuments() {
-            if (_db) {
-                _db.ref('documents').orderByChild('timestamp').on('value', snap => {
-                    const list = document.getElementById('documentList');
-                    list.innerHTML = '';
-                    const data = snap.val();
-                    if (data) {
-                        Object.keys(data).forEach(key => {
-                            const doc = data[key];
-                            const li = document.createElement('li');
-                            li.innerHTML = `<i class="fas fa-file-pdf"></i> <a href="${doc.url || '#'}" target="_blank">${doc.name || 'Document'}</a>`;
-                            list.appendChild(li);
-                        });
-                    }
-                });
-            }
-        }
-
-        // Admission
-        window.submitAdmission = function() {
-            const name = document.getElementById('adName').value.trim();
-            const father = document.getElementById('adFather').value.trim();
-            const email = document.getElementById('adEmail').value.trim();
-            const phone = document.getElementById('adPhone').value.trim();
-            const cls = document.getElementById('adClass').value.trim();
-            const remarks = document.getElementById('adRemarks').value.trim();
-
-            if (!name || !father || !email || !phone || !cls) {
-                document.getElementById('adMessage').innerHTML = '<span style="color:#dc2626;">⚠️ Please fill all required fields.</span>';
-                return;
-            }
-
-            if (_db) {
-                _db.ref('admissions').push({
-                    name, father, email, phone, class: cls, remarks,
-                    timestamp: Date.now()
-                }).then(() => {
-                    document.getElementById('adMessage').innerHTML = '<span style="color:#22c55e;">✅ Admission form submitted successfully!</span>';
-                    ['adName','adFather','adEmail','adPhone','adClass','adRemarks'].forEach(id => document.getElementById(id).value = '');
-                    _toast('Admission submitted!', 'success');
-                }).catch(() => {
-                    document.getElementById('adMessage').innerHTML = '<span style="color:#dc2626;">❌ Submission failed. Please try again.</span>';
-                });
-            }
-        };
-
-        // Results
-        window.fetchResult = function() {
-            const roll = document.getElementById('rollInput').value.trim();
-            const display = document.getElementById('resultDisplay');
-            if (!roll) {
-                display.innerHTML = '<p style="color:#dc2626;">⚠️ Please enter a Roll Number.</p>';
-                return;
-            }
-            
-            if (_db) {
-                _db.ref('results').orderByChild('roll').equalTo(roll).once('value').then(snap => {
-                    const data = snap.val();
-                    if (data) {
-                        const key = Object.keys(data)[0];
-                        const r = data[key];
-                        display.innerHTML = `
-                            <h4 style="color:#0b2b5c;">📊 Result for Roll No: ${roll}</h4>
-                            <p><strong>Name:</strong> ${r.name || 'N/A'}</p>
-                            <p><strong>Class:</strong> ${r.class || 'N/A'}</p>
-                            <p><strong>Marks:</strong> ${r.marks || 'N/A'} / ${r.total || 'N/A'}</p>
-                            <p><strong>Grade:</strong> ${r.grade || 'N/A'}</p>
-                        `;
-                    } else {
-                        display.innerHTML = '<p style="color:#dc2626;">❌ No result found for this Roll Number.</p>';
-                    }
-                });
-            }
-        };
-
-        // Contact
-        window.sendContact = function() {
-            const name = document.getElementById('contactName').value.trim();
-            const email = document.getElementById('contactEmail').value.trim();
-            const msg = document.getElementById('contactMsg').value.trim();
-            if (!name || !email || !msg) {
-                document.getElementById('contactMessage').innerHTML = '<span style="color:#dc2626;">⚠️ All fields required.</span>';
-                return;
-            }
-            
-            if (_db) {
-                _db.ref('messages').push({ name, email, message: msg, timestamp: Date.now() }).then(() => {
-                    document.getElementById('contactMessage').innerHTML = '<span style="color:#22c55e;">✅ Message sent successfully!</span>';
-                    ['contactName','contactEmail','contactMsg'].forEach(id => document.getElementById(id).value = '');
-                    _toast('Message sent!', 'success');
-                });
-            }
-        };
-
-        // ============================================================
-        // ===== INIT =====
-        // ============================================================
-        window.onload = function() {
-            _loadStaff();
-            _loadAnnouncements();
-            _loadDocuments();
-
-            document.querySelectorAll('.main-nav a[href^="#"]').forEach(a => {
-                a.addEventListener('click', function(e) {
-                    const t = document.querySelector(this.getAttribute('href'));
-                    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        try {
+            _firestore.collection('staff').orderBy('timestamp', 'desc').onSnapshot(handleSnap, err => {
+                console.warn('Staff ordered query failed:', err.code);
+                _firestore.collection('staff').onSnapshot(handleSnap, err2 => {
+                    console.error('Staff load error:', err2);
+                    container.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:#dc2626;">⚠️ Unable to load staff.</p>`;
                 });
             });
-        };
-    })();
+        } catch (e) {
+            console.error('Staff exception:', e);
+        }
+    }
+
+    function _renderStaff(data) {
+        const container = document.getElementById('staffList');
+        container.innerHTML = '';
+        let count = 0;
+        data.forEach(s => {
+            if (_filter && s.category !== _filter) return;
+            count++;
+            const card = document.createElement('div');
+            card.className = 'staff-card';
+            const cls = s.category === 'Teaching' ? 'teaching' : 'non-teaching';
+            const img = s.imageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name || 'Staff')}&size=100&background=fbbf24&color=0b2b5c`;
+            card.innerHTML = `
+                <img src="${_esc(img)}" loading="lazy" decoding="async" onerror="this.src='https://ui-avatars.com/api/?name=Staff&size=100&background=fbbf24&color=0b2b5c'">
+                <h3>${_esc(s.name || 'Unknown')}</h3>
+                <p><strong>${_esc(s.designation || 'N/A')}</strong></p>
+                <p>📘 ${_esc(s.subject || '—')}</p>
+                <span class="category-badge ${cls}">${_esc(s.category || 'N/A')}</span>
+            `;
+            card.onclick = () => _openModal(s);
+            container.appendChild(card);
+        });
+        if (!count) container.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:#94a3b8;">No staff found matching the filter.</p>`;
+    }
+
+    function _openModal(s) {
+        const img = s.imageUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(s.name || 'Staff')}&size=130&background=fbbf24&color=0b2b5c`;
+        document.getElementById('modalImg').src = img;
+        document.getElementById('modalName').textContent = s.name || 'Unknown';
+        document.getElementById('modalDesignation').textContent = s.designation || 'N/A';
+        document.getElementById('modalQual').textContent = s.qualification || '—';
+        document.getElementById('modalSubject').textContent = s.subject || '—';
+        document.getElementById('modalExperience').textContent = s.experience || '—';
+        document.getElementById('modalEmail').textContent = s.email || '—';
+        document.getElementById('modalPhone').textContent = s.phone || '—';
+        document.getElementById('modalCategory').textContent = s.category || '—';
+        document.getElementById('modalBio').textContent = s.bio || '—';
+        document.getElementById('staffModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+        _pushModal('staffModal');
+    }
+
+    window.closeModal = () => {
+        document.getElementById('staffModal').classList.remove('active');
+        _popModal('staffModal');
+        if (_modalStack.size === 0) document.body.style.overflow = 'auto';
+    };
+    document.getElementById('staffModal').addEventListener('click', e => {
+        if (e.target === e.currentTarget) window.closeModal();
+    });
+
+    window.filterStaff = (cat) => {
+        _filter = cat;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        const btns = document.querySelectorAll('.filter-btn');
+        if (cat === '') btns[0].classList.add('active');
+        else if (cat === 'Teaching') btns[1].classList.add('active');
+        else if (cat === 'Non-Teaching') btns[2].classList.add('active');
+        _renderStaff(_staff);
+        document.getElementById('staff').scrollIntoView({ behavior: 'smooth' });
+        _closeMenu();
+    };
+
+    // ===== ANNOUNCEMENTS / DOCUMENTS =====
+    function _loadAnnouncements() {
+        if (!_db) return;
+        _db.ref('announcements').orderByChild('timestamp').limitToLast(10).on('value', snap => {
+            const list = document.getElementById('announcementList');
+            const data = snap.val();
+            list.innerHTML = '';
+            if (data) {
+                Object.keys(data).reverse().forEach(key => {
+                    const item = data[key];
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-bell" style="color:#fbbf24;"></i> ${_esc(item.text || 'No text')}`;
+                    list.appendChild(li);
+                });
+            }
+        });
+    }
+
+    function _loadDocuments() {
+        if (!_db) return;
+        _db.ref('documents').orderByChild('timestamp').on('value', snap => {
+            const list = document.getElementById('documentList');
+            const data = snap.val();
+            list.innerHTML = '';
+            if (data) {
+                Object.keys(data).forEach(key => {
+                    const doc = data[key];
+                    const li = document.createElement('li');
+                    li.innerHTML = `<i class="fas fa-file-pdf"></i> <a href="${_esc(doc.url || '#')}" target="_blank" rel="noopener">${_esc(doc.name || 'Document')}</a>`;
+                    list.appendChild(li);
+                });
+            } else {
+                list.innerHTML = `<li style="color:#94a3b8;"><i class="fas fa-inbox"></i> No documents uploaded yet.</li>`;
+            }
+        });
+    }
+
+    // ===== ADMISSION / RESULTS / CONTACT =====
+    window.submitAdmission = () => {
+        const name = document.getElementById('adName').value.trim();
+        const father = document.getElementById('adFather').value.trim();
+        const email = document.getElementById('adEmail').value.trim();
+        const phone = document.getElementById('adPhone').value.trim();
+        const cls = document.getElementById('adClass').value.trim();
+        const remarks = document.getElementById('adRemarks').value.trim();
+        if (!name || !father || !email || !phone || !cls) {
+            document.getElementById('adMessage').innerHTML = '<span style="color:#dc2626;">⚠️ Please fill all required fields.</span>';
+            return;
+        }
+        if (!_db) return;
+        _db.ref('admissions').push({ name, father, email, phone, class: cls, remarks, timestamp: Date.now() })
+            .then(() => {
+                document.getElementById('adMessage').innerHTML = '<span style="color:#22c55e;">✅ Admission form submitted successfully!</span>';
+                ['adName','adFather','adEmail','adPhone','adClass','adRemarks'].forEach(id => document.getElementById(id).value = '');
+                _toast('Admission submitted!', 'success');
+            }).catch(() => {
+                document.getElementById('adMessage').innerHTML = '<span style="color:#dc2626;">❌ Submission failed.</span>';
+            });
+    };
+
+    window.fetchResult = () => {
+        const roll = document.getElementById('rollInput').value.trim();
+        const display = document.getElementById('resultDisplay');
+        if (!roll) { display.innerHTML = '<p style="color:#dc2626;">⚠️ Please enter a Roll Number.</p>'; return; }
+        if (!_db) return;
+        _db.ref('results').orderByChild('roll').equalTo(roll).once('value').then(snap => {
+            const data = snap.val();
+            if (data) {
+                const key = Object.keys(data)[0];
+                const r = data[key];
+                display.innerHTML = `
+                    <h4 style="color:#0b2b5c;">📊 Result for Roll No: ${_esc(roll)}</h4>
+                    <p><strong>Name:</strong> ${_esc(r.name || 'N/A')}</p>
+                    <p><strong>Class:</strong> ${_esc(r.class || 'N/A')}</p>
+                    <p><strong>Marks:</strong> ${_esc(r.marks || 'N/A')} / ${_esc(r.total || 'N/A')}</p>
+                    <p><strong>Grade:</strong> ${_esc(r.grade || 'N/A')}</p>
+                `;
+            } else {
+                display.innerHTML = '<p style="color:#dc2626;">❌ No result found.</p>';
+            }
+        }).catch(() => {
+            display.innerHTML = '<p style="color:#dc2626;">⚠️ Error fetching result.</p>';
+        });
+    };
+
+    window.sendContact = () => {
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const msg = document.getElementById('contactMsg').value.trim();
+        if (!name || !email || !msg) {
+            document.getElementById('contactMessage').innerHTML = '<span style="color:#dc2626;">⚠️ All fields required.</span>';
+            return;
+        }
+        if (!_db) return;
+        _db.ref('messages').push({ name, email, message: msg, timestamp: Date.now() }).then(() => {
+            document.getElementById('contactMessage').innerHTML = '<span style="color:#22c55e;">✅ Message sent successfully!</span>';
+            ['contactName','contactEmail','contactMsg'].forEach(id => document.getElementById(id).value = '');
+            _toast('Message sent!', 'success');
+        }).catch(() => {
+            document.getElementById('contactMessage').innerHTML = '<span style="color:#dc2626;">❌ Error sending message.</span>';
+        });
+    };
+
+    // ===== NAV SMOOTH SCROLL =====
+    document.querySelectorAll('.main-nav a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const t = document.querySelector(a.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+
+    // ===== INIT =====
+    function _init() {
+        _loadStaff();
+        _loadEvents();
+
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(() => {
+                _loadAnnouncements();
+                _loadDocuments();
+            });
+        } else {
+            setTimeout(() => {
+                _loadAnnouncements();
+                _loadDocuments();
+            }, 500);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', _init);
+    } else {
+        _init();
+    }
+})();
 </script>
 </body>
 </html>
